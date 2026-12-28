@@ -6,37 +6,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createApp = createApp;
 const express_1 = __importDefault(require("express"));
 const cors_1 = __importDefault(require("cors"));
-const env_1 = require("./config/env");
 const routes_1 = __importDefault(require("./routes"));
 const errorHandler_1 = require("./middleware/errorHandler");
 function createApp() {
     const app = (0, express_1.default)();
-    const allowedOrigins = env_1.env.corsOrigin
-        .split(',')
-        .map((origin) => origin.trim())
-        .filter(Boolean);
-    const isVercelOrigin = (origin) => {
-        try {
-            const { protocol, hostname } = new URL(origin);
-            return protocol === 'https:' && hostname.endsWith('.vercel.app');
-        }
-        catch {
-            return false;
-        }
-    };
-    app.use((0, cors_1.default)({
-        origin: (origin, callback) => {
-            if (!origin ||
-                allowedOrigins.includes('*') ||
-                allowedOrigins.includes(origin) ||
-                isVercelOrigin(origin)) {
-                callback(null, true);
-                return;
-            }
-            callback(null, false);
-        },
+    const corsOptions = {
+        origin: true,
         credentials: true,
-    }));
+    };
+    app.use((0, cors_1.default)(corsOptions));
+    app.options('/{*splat}', (0, cors_1.default)(corsOptions));
     app.use(express_1.default.json({ limit: '1mb' }));
     app.use(express_1.default.urlencoded({ extended: true }));
     app.get('/', (_req, res) => {
