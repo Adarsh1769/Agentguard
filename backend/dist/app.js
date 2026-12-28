@@ -15,9 +15,21 @@ function createApp() {
         .split(',')
         .map((origin) => origin.trim())
         .filter(Boolean);
+    const isVercelOrigin = (origin) => {
+        try {
+            const { protocol, hostname } = new URL(origin);
+            return protocol === 'https:' && hostname.endsWith('.vercel.app');
+        }
+        catch {
+            return false;
+        }
+    };
     app.use((0, cors_1.default)({
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+            if (!origin ||
+                allowedOrigins.includes('*') ||
+                allowedOrigins.includes(origin) ||
+                isVercelOrigin(origin)) {
                 callback(null, true);
                 return;
             }
