@@ -119,13 +119,14 @@ import { fadeInUp } from '../../core/animations/motion';
                 <div class="relative">
                   <lucide-icon
                     [img]="UserIcon"
-                    class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+                    [size]="16"
+                    class="pointer-events-none absolute left-3.5 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-zinc-500"
                   />
                   <input
                     type="text"
                     formControlName="name"
                     placeholder="Alex Morgan"
-                    class="glass-input pl-10"
+                    class="glass-input !pl-11"
                   />
                 </div>
               </div>
@@ -136,13 +137,14 @@ import { fadeInUp } from '../../core/animations/motion';
               <div class="relative">
                 <lucide-icon
                   [img]="Mail"
-                  class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+                  [size]="16"
+                  class="pointer-events-none absolute left-3.5 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-zinc-500"
                 />
                 <input
                   type="email"
                   formControlName="email"
                   placeholder="name@company.com"
-                  class="glass-input pl-10"
+                  class="glass-input !pl-11"
                 />
               </div>
             </div>
@@ -152,13 +154,14 @@ import { fadeInUp } from '../../core/animations/motion';
               <div class="relative">
                 <lucide-icon
                   [img]="Lock"
-                  class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+                  [size]="16"
+                  class="pointer-events-none absolute left-3.5 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-zinc-500"
                 />
                 <input
                   type="password"
                   formControlName="password"
                   placeholder="••••••••"
-                  class="glass-input pl-10 font-mono"
+                  class="glass-input !pl-11 font-mono"
                 />
               </div>
             </div>

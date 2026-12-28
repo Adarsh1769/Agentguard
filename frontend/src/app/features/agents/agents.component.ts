@@ -50,14 +50,15 @@ import { fadeInUp, modalBackdrop, modalSpring, staggerFadeInUp } from '../../cor
         <div class="relative flex-1">
           <lucide-icon
             [img]="Search"
-            class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+            [size]="16"
+            class="pointer-events-none absolute left-3.5 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-zinc-500"
           />
           <input
             type="text"
             [(ngModel)]="search"
             (ngModelChange)="load()"
             placeholder="Search by agent name, department, or business owner..."
-            class="glass-input pl-10"
+            class="glass-input !pl-11"
           />
         </div>
 
